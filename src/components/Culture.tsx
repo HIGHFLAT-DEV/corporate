@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useInView } from '../hooks/useInView';
+import { SectionTitle } from './SectionTitle';
 
 const cultureItems = [
   {
@@ -19,7 +20,13 @@ const cultureItems = [
   },
 ];
 
-const CultureCard = ({ item, index }: { item: (typeof cultureItems)[0]; index: number }) => {
+const CultureCard = memo(function CultureCard({
+  item,
+  index,
+}: {
+  item: (typeof cultureItems)[0];
+  index: number;
+}) {
   const [isVisible, setIsVisible] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -72,7 +79,7 @@ const CultureCard = ({ item, index }: { item: (typeof cultureItems)[0]; index: n
       </div>
     </div>
   );
-};
+});
 
 export const Culture = () => {
   const { ref, isInView } = useInView();
@@ -83,10 +90,7 @@ export const Culture = () => {
       className={`py-32 px-6 md:px-12 section-bg-scroll ${isInView ? 'in-view' : ''}`}
     >
       <div className="max-w-[1400px] mx-auto">
-        <h2 className="font-serif text-4xl md:text-5xl mb-4 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-20 after:h-1 after:bg-highlight">
-          Culture
-        </h2>
-        <p className="text-lg text-text-light mb-16 mt-8">働きやすい環境づくり</p>
+        <SectionTitle title="Culture" subtitle="働きやすい環境づくり" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
           {cultureItems.map((item, index) => (
