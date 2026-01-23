@@ -11,6 +11,7 @@
 
   --font-sans: 'Noto Sans JP', sans-serif;
   --font-serif: 'Libre Baskerville', serif;
+  --font-display: 'Josefin Sans', sans-serif;
 }
 
 @layer base {
@@ -103,4 +104,17 @@
 
 .animate-float {
   animation: float 20s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit linear infinite;
 }

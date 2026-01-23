@@ -30,3 +30,7 @@ GitHub Pages deployment is automated via GitHub Actions. Pushing to `main` trigg
 **Setup required in GitHub repo settings:**
 
 1. Settings → Pages → Source: "GitHub Actions"
+
+## Code Review Guidelines
+
+Reactコンポーネントを変更・作成した後は、必ず `node_modules/agent-skills/skills/react-best-practices/AGENTS.md` のガイドラインに従ってレビューし、問題があれば修正すること。

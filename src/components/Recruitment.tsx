@@ -1,3 +1,6 @@
+import { useInView } from '../hooks/useInView';
+import { SectionTitle } from './SectionTitle';
+
 const jobDetails = [
   { label: '雇用形態', value: '正社員・契約社員' },
   {
@@ -21,8 +24,6 @@ const jobDetails = [
   { label: '採用人数', value: '複数名' },
 ];
 
-import { useInView } from '../hooks/useInView';
-
 export const Recruitment = () => {
   const { ref, isInView } = useInView();
   return (
@@ -32,10 +33,7 @@ export const Recruitment = () => {
       className={`py-32 px-6 md:px-12 section-bg-scroll text-center ${isInView ? 'in-view' : ''}`}
     >
       <div className="max-w-[1400px] mx-auto">
-        <h2 className="font-serif text-4xl md:text-5xl mb-4 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-highlight">
-          Recruitment
-        </h2>
-        <p className="text-lg text-text-light mb-16 mt-8">一緒に未来を創りませんか</p>
+        <SectionTitle title="Recruitment" subtitle="一緒に未来を創りませんか" centered />
 
         <div className="max-w-[900px] mx-auto">
           <p className="text-lg md:text-xl leading-loose mb-12">

@@ -6,6 +6,17 @@ import office4 from '../assets/office4.jpg';
 
 const images = [office1, office2, office3, office4];
 
+// 静的なオーバーレイをホイスト
+const darkOverlay = <div className="absolute inset-0 bg-black/50" />;
+const gradientOverlay = (
+  <div
+    className="absolute inset-0"
+    style={{
+      background: `linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)`,
+    }}
+  />
+);
+
 export const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -40,17 +51,10 @@ export const Hero = () => {
       ))}
 
       {/* Dark Overlay for text readability */}
-      <div className="absolute inset-0 bg-black/50" />
+      {darkOverlay}
 
       {/* Gradient Overlay for warmth */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `
-            linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%)
-          `,
-        }}
-      />
+      {gradientOverlay}
 
       {/* Hero Content */}
       <div className="relative z-10 text-center text-white max-w-[1200px] px-8 animate-fade-in-up">

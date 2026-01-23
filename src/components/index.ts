@@ -6,3 +6,4 @@ export { Culture } from './Culture';
 export { Recruitment } from './Recruitment';
 export { CompanyInfo } from './CompanyInfo';
 export { Footer } from './Footer';
+export { SectionTitle } from './SectionTitle';
