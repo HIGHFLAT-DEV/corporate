@@ -1,14 +1,16 @@
 import { useInView } from '../hooks/useInView';
+import { SectionTitle } from './SectionTitle';
+
+const visionPoints = [
+  'フラットな組織文化',
+  '働きやすい環境の提供',
+  '成長とチャレンジの機会',
+  'ワークライフバランスの尊重',
+  '社員とその家族の幸せ',
+];
 
 export const Vision = () => {
   const { ref, isInView } = useInView();
-  const visionPoints = [
-    'フラットな組織文化',
-    '働きやすい環境の提供',
-    '成長とチャレンジの機会',
-    'ワークライフバランスの尊重',
-    '社員とその家族の幸せ',
-  ];
 
   return (
     <section
@@ -17,10 +19,7 @@ export const Vision = () => {
       className={`py-32 px-6 md:px-12 section-bg-scroll ${isInView ? 'in-view' : ''}`}
     >
       <div className="max-w-[1400px] mx-auto">
-        <h2 className="font-serif text-4xl md:text-5xl mb-4 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-20 after:h-1 after:bg-highlight">
-          Vision
-        </h2>
-        <p className="text-lg text-text-light mb-16 mt-8">私たちが大切にしていること</p>
+        <SectionTitle title="Vision" subtitle="私たちが大切にしていること" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div className="text-lg md:text-xl leading-loose text-text-dark space-y-4">

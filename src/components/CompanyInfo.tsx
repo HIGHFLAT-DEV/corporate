@@ -1,3 +1,6 @@
+import { useInView } from '../hooks/useInView';
+import { SectionTitle } from './SectionTitle';
+
 const companyInfo = [
   { label: '社名', value: '株式会社HIGHFLAT / HIGHFLAT co.,ltd.' },
   { label: '所在地', value: '〒101-0025 東京都千代田区神田佐久間町3-38 大陽ビル4F1' },
@@ -27,8 +30,6 @@ const accessInfo = [
   },
 ];
 
-import { useInView } from '../hooks/useInView';
-
 export const CompanyInfo = () => {
   const { ref, isInView } = useInView();
   return (
@@ -38,10 +39,7 @@ export const CompanyInfo = () => {
       className={`py-32 px-6 md:px-12 section-bg-scroll ${isInView ? 'in-view' : ''}`}
     >
       <div className="max-w-[1400px] mx-auto">
-        <h2 className="font-serif text-4xl md:text-5xl mb-4 relative inline-block after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-20 after:h-1 after:bg-highlight">
-          Company
-        </h2>
-        <p className="text-lg text-text-light mb-16 mt-8">会社概要</p>
+        <SectionTitle title="Company" subtitle="会社概要" />
 
         {/* Company Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-0 mb-20">

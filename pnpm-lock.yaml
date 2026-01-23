@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      agent-skills:
+        specifier: github:vercel-labs/agent-skills
+        version: https://codeload.github.com/vercel-labs/agent-skills/tar.gz/cadecb671fa7743c4e1f238b4672812e49ec0483
       react:
         specifier: ^19.2.0
         version: 19.2.3
@@ -999,6 +1002,10 @@ packages:
     resolution: {integrity: sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==}
     engines: {node: '>=0.4.0'}
     hasBin: true
+
+  agent-skills@https://codeload.github.com/vercel-labs/agent-skills/tar.gz/cadecb671fa7743c4e1f238b4672812e49ec0483:
+    resolution: {tarball: https://codeload.github.com/vercel-labs/agent-skills/tar.gz/cadecb671fa7743c4e1f238b4672812e49ec0483}
+    version: 0.0.0
 
   ajv@6.12.6:
     resolution: {integrity: sha512-j3fVLgvTo527anyYyJOGTYJbG+vnnQYvE0m5mmkc1TK+nxAppkCLMIL0aZ4dblVCNoGShhm+kzE4ZUykBoMg4g==}
@@ -3123,6 +3130,8 @@ snapshots:
       acorn: 8.15.0
 
   acorn@8.15.0: {}
+
+  agent-skills@https://codeload.github.com/vercel-labs/agent-skills/tar.gz/cadecb671fa7743c4e1f238b4672812e49ec0483: {}
 
   ajv@6.12.6:
     dependencies:
