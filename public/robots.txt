@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://highflat-dev.github.io/corporate/sitemap.xml
