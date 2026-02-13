@@ -53,7 +53,7 @@ export const SectionTitle = ({ title, subtitle, centered = false }: SectionTitle
           ))}
         </div>
       </div>
-      <p className="text-lg text-text-light mb-16 mt-4">{subtitle}</p>
+      <p className="text-lg text-text-light mb-16 mt-4 font-serif-jp tracking-wider">{subtitle}</p>
     </>
   );
 };

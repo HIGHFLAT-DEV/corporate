@@ -42,16 +42,18 @@ export const CompanyInfo = () => {
         <SectionTitle title="Company" subtitle="会社概要" />
 
         {/* Company Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-0 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-0 mb-20">
           {companyInfo.map((item, index) => (
             <div
               key={item.label}
-              className={`flex py-5 border-b border-gray-200 ${
+              className={`flex py-6 border-b border-gray-100 ${
                 index >= companyInfo.length - 2 ? 'lg:border-b-0' : ''
               } ${index === companyInfo.length - 1 ? 'border-b-0' : ''}`}
             >
-              <span className="text-primary font-bold w-28 shrink-0">{item.label}</span>
-              <span className="text-text">{item.value}</span>
+              <span className="text-primary font-bold w-32 shrink-0 font-serif-jp tracking-wide">
+                {item.label}
+              </span>
+              <span className="text-text font-medium">{item.value}</span>
             </div>
           ))}
         </div>
@@ -74,13 +76,14 @@ export const CompanyInfo = () => {
 
           {/* Access Info */}
           <div>
-            <h3 className="text-2xl font-bold text-primary mb-6">アクセス</h3>
+            <h3 className="text-2xl font-bold text-primary mb-6 font-serif-jp">アクセス</h3>
             <div className="space-y-4">
               {accessInfo.map((info) => (
-                <div key={info.line} className="p-4 bg-light rounded-xl">
-                  <p className="text-sm text-text-light">{info.line}</p>
-                  <p className="font-bold">
-                    {info.station} <span className="text-highlight font-normal">{info.time}</span>
+                <div key={info.line} className="p-6 bg-light/50 rounded-xl border border-primary/5">
+                  <p className="text-sm text-text-light mb-1">{info.line}</p>
+                  <p className="font-bold text-lg font-serif-jp">
+                    {info.station}{' '}
+                    <span className="text-highlight font-normal ml-2 text-base">{info.time}</span>
                   </p>
                 </div>
               ))}

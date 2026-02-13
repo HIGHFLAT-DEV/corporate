@@ -4,17 +4,17 @@ import { SectionTitle } from './SectionTitle';
 
 const cultureItems = [
   {
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&h=600&fit=crop',
+    image: `${import.meta.env.BASE_URL}culture-flat-org.png`,
     title: 'フラットな組織',
     description: '上下関係にとらわれず、自由に意見を交換できる風通しの良い職場です。',
   },
   {
-    image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=600&fit=crop',
-    title: '充実した社内イベント',
-    description: '花見、社員旅行、忘年会など、チームの絆を深めるイベントを定期開催。',
+    image: `${import.meta.env.BASE_URL}culture-exchange.png`,
+    title: 'メンバー同士の交流機会',
+    description: '業務外でも気軽に交流できる機会を設け、チームワークを大切にしています。',
   },
   {
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop',
+    image: `${import.meta.env.BASE_URL}culture-growth.png`,
     title: '成長できる環境',
     description: '最新技術に触れながら、スキルアップできるプロジェクトに参加できます。',
   },
@@ -64,11 +64,16 @@ const CultureCard = memo(function CultureCard({
         }`}
       />
       <div
-        className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[rgba(10,22,40,0.9)] to-transparent p-8 md:p-10 text-white transition-transform duration-500 ${
+        className={`absolute bottom-0 left-0 right-0 h-[70%] bg-gradient-to-t from-[rgba(58,46,34,0.95)] via-[rgba(58,46,34,0.55)] to-transparent p-8 md:p-10 text-white transition-transform duration-500 flex flex-col justify-end ${
           isVisible ? 'translate-y-0' : 'translate-y-[60%]'
         }`}
       >
-        <h3 className="text-2xl md:text-3xl mb-3 font-bold">{item.title}</h3>
+        <h3
+          className="text-xl md:text-2xl mb-3 font-bold"
+          style={{ textShadow: '0 2px 8px rgba(40,30,20,0.5)' }}
+        >
+          {item.title}
+        </h3>
         <p
           className={`transition-all duration-400 delay-200 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
