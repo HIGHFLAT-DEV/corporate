@@ -145,15 +145,7 @@ export const Projects = () => {
     >
       <div className="max-w-[1400px] mx-auto">
         {/* Updated Section Title to use serif font for subtitle */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-wider mb-4 font-serif-jp">
-            PROJECTS
-          </h2>
-          <p className="text-lg text-primary font-medium font-serif-jp relative inline-block">
-            <span className="relative z-10">確かな実績と技術力</span>
-            <span className="absolute bottom-1 left-0 w-full h-2 bg-highlight/30 -z-0"></span>
-          </p>
-        </div>
+        <SectionTitle title="Projects" subtitle="確かな実績と技術力" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
           {projects.map((project) => (

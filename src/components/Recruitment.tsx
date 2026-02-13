@@ -36,7 +36,7 @@ export const Recruitment = () => {
         <SectionTitle title="Recruitment" subtitle="一緒に未来を創りませんか" centered />
 
         <div className="max-w-[900px] mx-auto">
-          <p className="text-lg md:text-xl leading-loose mb-12">
+          <p className="text-lg md:text-xl leading-loose mb-12 font-serif-jp text-text-dark">
             HIGHFLATでは、システムエンジニア、フロントエンドエンジニア、Webデザイナーなど、
             <br className="hidden md:block" />
             様々なジャンルの人材を募集しています。
@@ -45,7 +45,7 @@ export const Recruitment = () => {
           </p>
 
           {/* Job Details Table */}
-          <div className="bg-white rounded-2xl shadow-md overflow-hidden text-left">
+          <div className="bg-white rounded-2xl shadow-sm border border-primary/10 overflow-hidden text-left">
             <table className="w-full">
               <tbody>
                 {jobDetails.map((item, index) => (
@@ -53,10 +53,10 @@ export const Recruitment = () => {
                     key={item.label}
                     className={index !== jobDetails.length - 1 ? 'border-b border-gray-100' : ''}
                   >
-                    <th className="bg-primary/10 text-primary font-bold py-4 px-6 w-1/4 md:w-1/5 align-top text-sm md:text-base">
+                    <th className="bg-accent/30 text-primary font-bold py-5 px-8 w-1/4 md:w-1/5 align-top text-sm md:text-base font-serif-jp">
                       {item.label}
                     </th>
-                    <td className="py-4 px-6 text-text whitespace-pre-line text-sm md:text-base">
+                    <td className="py-5 px-8 text-text whitespace-pre-line text-sm md:text-base">
                       {item.value}
                     </td>
                   </tr>
