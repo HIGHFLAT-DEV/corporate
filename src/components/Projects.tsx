@@ -178,24 +178,6 @@ export const Projects = () => {
                 <p className="text-text-light leading-relaxed text-sm flex-grow">
                   {project.description}
                 </p>
-
-                <div className="mt-6 pt-6 border-t border-gray-100 flex justify-end">
-                  <div className="w-8 h-8 rounded-full border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="M12 5l7 7-7 7" />
-                    </svg>
-                  </div>
-                </div>
               </div>
             </div>
           ))}
