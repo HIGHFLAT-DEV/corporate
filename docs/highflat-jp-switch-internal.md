@@ -1,0 +1,36 @@
+# highflat.jp 切り替え ― 担当(ホームページ側)の作業
+
+社長(ムームードメインの管理者)に渡す指示書は [highflat-jp-dns-switch.html](highflat-jp-dns-switch.html)(PDF にして渡す)。こちらは社内用。
+
+## 今の状態(2026-12-04 に調べた値)
+
+- DNS: ムームーDNS(`dns01/02.muumuu-domain.com`)
+- Web: `highflat.jp` と `www` が A `162.43.112.10`(ミニバード `sv9.minibird.netowl.jp`)。`highflat.jp` は `https://www.highflat.jp/` へ転送
+- メール: MX `mx01.muumuu-mail.com`・SPF `v=spf1 include:_spf.muumuu-mail.com ~all`・`_dmarc` `v=DMARC1; p=none;` → **触らない**
+
+## 指示書を送る前
+
+- [ ] GitHub の組織 HIGHFLAT-DEV の Settings → Pages → 「Add a domain」で `highflat.jp` を入れ、表示された TXT の **名前と値** をコピーする(手で作らない)
+  - 2026-12-04 に登録済み(Verify はまだ押していない)。GitHub は名前を `_github-pages-challenge-HIGHFLAT-DEV` と大文字で出すが、ムームーDNS は大文字を受け付けないので小文字で入れる(DNS は大文字小文字を区別しない)
+- [ ] その値を入れて PDF を作る: `TXT_NAME='…' TXT_VALUE='…' node scripts/dns-doc-pdf.mjs`(名前は `.highflat.jp` を除いた部分だけ)。「★ 担当が記入」が残っていないことを確かめてから送る
+- [ ] 切り替えの日時を社長と決める
+
+## 切り替えの当日(社長の作業と同じ時間に)
+
+次の変更を 1 つのプルリクエストにまとめ、`main` に入れる。**これより前に `main` に入れると、github.io の今のページが壊れる。**
+
+- [ ] `vite.config.ts` の `base` を `'/corporate/'` から `'/'` にする
+- [ ] `public/CNAME` を作り、中身を `www.highflat.jp` の 1 行にする
+- [ ] `index.html` の canonical・`og:url`・`og:image`・`twitter:*`・構造化データの URL を `https://www.highflat.jp/` に変える
+- [ ] `public/sitemap.xml` と `public/robots.txt` の URL を同じく変える
+- [ ] リポジトリの Settings → Pages の Custom domain に `www.highflat.jp` を入れる
+
+## 切り替えのあと
+
+- [ ] `dig +short highflat.jp A` で 185.199.108〜111.153 の 4 つ、`dig +short www.highflat.jp` で `highflat-dev.github.io` が返る
+- [ ] `https://www.highflat.jp/` と `https://highflat.jp/` の両方で新しいページが出る(`highflat.jp` は `www` へ転送される)
+- [ ] 組織の Settings → Pages → `highflat.jp` の「Verify」を押す(`dig +short TXT _github-pages-challenge-highflat-dev.highflat.jp` で値が見えてから)
+- [ ] 証明書が出たら Settings → Pages で「Enforce HTTPS」をオンにする
+- [ ] `ogp.jpg`・`logo.png`・`apple-touch-icon.png` が開ける
+- [ ] `dig +short highflat.jp MX` が `mx01.muumuu-mail.com` のまま。`info@highflat.jp` でメールの送受信ができる
+- [ ] 数週間たって問題がなければ、旧サーバー(ミニバード)の契約をどうするか決める(先に解約しない)
