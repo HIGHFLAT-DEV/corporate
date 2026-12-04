@@ -4,17 +4,17 @@ import { SectionTitle } from './SectionTitle';
 
 const cultureItems = [
   {
-    image: `${import.meta.env.BASE_URL}culture-flat-org.png`,
+    image: `${import.meta.env.BASE_URL}culture-flat-org.webp`,
     title: 'フラットな組織',
     description: '上下関係にとらわれず、自由に意見を交換できる風通しの良い職場です。',
   },
   {
-    image: `${import.meta.env.BASE_URL}culture-exchange.png`,
+    image: `${import.meta.env.BASE_URL}culture-exchange.webp`,
     title: 'メンバー同士の交流機会',
     description: '業務外でも気軽に交流できる機会を設け、チームワークを大切にしています。',
   },
   {
-    image: `${import.meta.env.BASE_URL}culture-growth.png`,
+    image: `${import.meta.env.BASE_URL}culture-growth.webp`,
     title: '成長できる環境',
     description: '最新技術に触れながら、スキルアップできるプロジェクトに参加できます。',
   },

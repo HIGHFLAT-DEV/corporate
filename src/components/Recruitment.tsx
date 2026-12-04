@@ -53,10 +53,10 @@ export const Recruitment = () => {
                     key={item.label}
                     className={index !== jobDetails.length - 1 ? 'border-b border-gray-100' : ''}
                   >
-                    <th className="bg-accent/30 text-primary font-bold py-5 px-8 w-1/4 md:w-1/5 align-top text-sm md:text-base font-serif-jp">
+                    <th className="bg-accent/30 text-primary font-bold py-5 px-4 md:px-8 md:w-1/5 whitespace-nowrap align-top text-sm md:text-base font-serif-jp">
                       {item.label}
                     </th>
-                    <td className="py-5 px-8 text-text whitespace-pre-line text-sm md:text-base">
+                    <td className="py-5 px-4 md:px-8 text-text whitespace-pre-line text-sm md:text-base">
                       {item.value}
                     </td>
                   </tr>

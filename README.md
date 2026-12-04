@@ -1,73 +1,34 @@
-# React + TypeScript + Vite
+# 株式会社HIGHFLAT コーポレートサイト
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1 ページの会社ホームページです。React + TypeScript + Vite で作り、GitHub Pages で公開しています。
 
-Currently, two official plugins are available:
+- 公開中: https://highflat-dev.github.io/corporate/
+- 独自ドメイン `highflat.jp` への切り替え: 社内の手順は [docs/highflat-jp-switch-internal.md](docs/highflat-jp-switch-internal.md)、ムームードメインを管理している社長に渡す指示書は [docs/highflat-jp-dns-switch.html](docs/highflat-jp-dns-switch.html)(PDF は `node scripts/dns-doc-pdf.mjs` で作る)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 手元で動かす
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+pnpm install
+pnpm dev      # 開発サーバー
+pnpm build    # 本番用にビルド(型チェック込み)
+pnpm lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 公開のしかた
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+`main` に push すると、GitHub Actions([deploy.yml](.github/workflows/deploy.yml))がビルドして GitHub Pages に出します。
+作業は `develop` かブランチで行い、プルリクエストで `main` に入れます。
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+## 中身の場所
+
+| 直したいもの                        | ファイル                                                                         |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| ページの並び                        | `src/App.tsx`                                                                    |
+| 各セクション                        | `src/components/`(Hero・Vision・Projects・Culture・Recruitment・CompanyInfo)     |
+| 色とフォント                        | `src/index.css` の `@theme`                                                      |
+| タイトル・説明文・OGP・構造化データ | `index.html`                                                                     |
+| OGP 画像・ロゴ・アイコン            | `public/`(`ogp.jpg` 1200×630・`logo.png`・`apple-touch-icon.png`・`favicon.svg`) |
+
+## 画像
+
+写真やイラストは WebP にしてから入れます(`cwebp -q 78 元.jpg -o 先.webp`)。

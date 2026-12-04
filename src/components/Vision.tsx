@@ -14,6 +14,7 @@ export const Vision = () => {
 
   return (
     <section
+      id="vision"
       ref={ref}
       className={`py-32 px-6 md:px-12 section-bg-scroll relative overflow-hidden ${isInView ? 'in-view' : ''}`}
     >

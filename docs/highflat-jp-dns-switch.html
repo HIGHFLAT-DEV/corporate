@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホームページの切り替えのお願い(社長へ)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-size: 10.5pt; line-height: 1.75; color: #222; margin: 0; }
+  h1 { font-size: 19pt; font-weight: 900; margin: 0 0 4pt; color: #5e4c3b; }
+  .sub { color: #666; margin: 0 0 14pt; }
+  h2 { font-size: 13pt; margin: 20pt 0 8pt; padding: 5pt 10pt; background: #7d6853; color: #fff; border-radius: 4pt; break-after: avoid; }
+  ol { break-inside: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 4pt 0; }
+  ol, ul { margin: 4pt 0; padding-left: 18pt; }
+  li { margin: 2pt 0; }
+  code, .v { font-family: Menlo, Consolas, monospace; font-size: 10.5pt; background: #f3f0ea; border: 1px solid #d9d1c4; border-radius: 3pt; padding: 0 4pt; white-space: nowrap; }
+  .big { display: inline-block; font-size: 13pt; padding: 3pt 10pt; margin: 3pt 0; }
+  .btn { display: inline-block; border: 1px solid #999; border-radius: 3pt; padding: 0 5pt; background: #fafafa; font-weight: 700; font-size: 9.5pt; white-space: nowrap; }
+  .box { border-radius: 5pt; padding: 9pt 12pt; margin: 9pt 0; break-inside: avoid; }
+  .mail { border: 2.5pt solid #c0392b; background: #fdf0ee; }
+  .mail .t { color: #c0392b; font-weight: 900; font-size: 12.5pt; margin-bottom: 3pt; }
+  .ok { border: 1.5pt solid #7d9a4f; background: #f3f7e8; }
+  .note { border: 1.5pt solid #d4b25c; background: #fff9e8; }
+  .stop { border: 2pt solid #c0392b; background: #fff; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0; break-inside: avoid; }
+  th, td { border: 1px solid #cfc6b8; padding: 5pt 7pt; text-align: left; vertical-align: middle; }
+  th { background: #efe9df; font-size: 9.5pt; }
+  td.n { font-weight: 900; text-align: center; width: 24pt; }
+  .ph { color: #c0392b; font-weight: 700; }
+  .check { break-inside: avoid; }
+  .check li { list-style: none; margin-left: -14pt; }
+  .check li::before { content: '☐ '; font-size: 12pt; }
+  .page { break-before: page; }
+  a { color: #5e4c3b; }
+  .foot { color: #777; font-size: 9pt; margin-top: 14pt; }
+</style>
+</head>
+<body>
+
+<h1>ホームページの切り替えのお願い</h1>
+<p class="sub">社長へ ― ムームードメインでの設定のお願い</p>
+
+<div class="box ok">
+  <p><b>お願いしたいこと:</b>会社のホームページを新しく作り直しました。「highflat.jp」を開いたときに <b>新しいホームページ</b> が出るようにする設定を、ムームードメインの管理画面でお願いします。(管理画面に入れるのが社長だけのため、お願いさせてください)</p>
+  <ul>
+    <li>かかる時間は <b>15 分ほど</b> です。</li>
+    <li>うまくいかなくても <b>元に戻せます</b>(最後のページに戻し方があります)。</li>
+    <li>難しそうであれば、<b>画面共有か隣で一緒にやりましょう。</b></li>
+  </ul>
+</div>
+
+<div class="box mail">
+  <div class="t">⚠ メールの設定には、絶対に触らないでください</div>
+  <p><code>info@highflat.jp</code> などの <b>メールを毎日使っています。</b> 今回変えるのは <b>ホームページの設定だけ</b> です。</p>
+  <p>次の 3 つは、<b>消したり、書き換えたりしないでください。</b>(消すと、メールが届かなくなります)</p>
+  <table>
+    <tr><th>見分け方</th><th>内容の例</th><th>役割</th></tr>
+    <tr><td>種別が <b>MX</b> の行</td><td><code>mx01.muumuu-mail.com</code></td><td>メールを受け取る</td></tr>
+    <tr><td>内容が <b>v=spf1</b> で始まる行</td><td><code>v=spf1 include:_spf.muumuu-mail.com ~all</code></td><td>メールを送る</td></tr>
+    <tr><td>サブドメインが <b>_dmarc</b> の行</td><td><code>v=DMARC1; p=none;</code></td><td>なりすまし対策</td></tr>
+  </table>
+  <p>このほか、<b>この紙に書いていない行は、全部そのまま</b> にしてください。迷ったら触らずに、私に声をかけてください。</p>
+</div>
+
+<h2>始める前に</h2>
+<ul class="check">
+  <li>作業する <b>日時を私と決める</b>(私も同じ時間に、新しいホームページ側の設定をします)</li>
+  <li>ムームードメインに <b>ログインできるか</b> 確かめる</li>
+</ul>
+
+<h2>手順 1. 設定の画面を開く</h2>
+<ol>
+  <li><a href="https://muumuu-domain.com/checkout/login">ムームードメインのログイン画面</a>(muumuu-domain.com)からログインします。</li>
+  <li>左のメニューの <span class="btn">ドメイン管理</span> → <span class="btn">ムームーDNS</span> を押します。</li>
+  <li>一覧の <b>highflat.jp</b> の行にある <span class="btn">変更</span> を押します。</li>
+  <li>「カスタム設定のセットアップ情報変更」という画面が開きます。</li>
+</ol>
+<div class="box stop">
+  <p><b>✋ ここで止まってください:</b>「カスタム設定に切り替えてよろしいですか?」というメッセージが出たときは、<b>「OK」を押さずに</b> 私に声をかけてください。(メールの設定が変わってしまうおそれがあります)</p>
+</div>
+<div class="box note">
+  <p><b>📷 画面が開いたら、スクリーンショットを撮ってください。</b> 下までスクロールして、全部が写るように何枚か撮っておくと安心です。元に戻すときに使います。</p>
+</div>
+
+<h2>手順 2. 「設定1」を確かめる</h2>
+<p>画面の上のほうに <b>「設定1」</b> があり、「ホームページ」と「メール」を選ぶ欄が並んでいます。</p>
+<ul>
+  <li><b>highflat.jp</b> と <b>www.highflat.jp</b> の <b>「ホームページ」</b> の欄に何か選ばれていたら、<b>「利用しない」</b> に変えて、下の <span class="btn">セットアップ情報変更</span> を押します。</li>
+  <li>もともと「利用しない」なら、何もしなくて大丈夫です。</li>
+  <li><b style="color:#c0392b">「メール」の欄と、SPF・DMARC の欄は変えないでください。</b></li>
+</ul>
+<p>終わったら <span class="btn">設定2へ進む</span> を押します。</p>
+
+<h2>手順 3. 今の設定を 2 か所変える</h2>
+<p>「設定2」の画面に、今の設定が 1 行ずつ並んでいます。<b>内容が <code>162.43.112.10</code> の行を 2 つ</b> 探してください。</p>
+
+<h3>3-1. サブドメインが「空欄」の行 → 内容を書き換える</h3>
+<ol>
+  <li>その行の右の <span class="btn">編集</span> を押します。</li>
+  <li>「内容」の欄を消して、次の数字を入れます。<br><span class="v big">185.199.108.153</span></li>
+  <li><span class="btn">設定を更新</span> → <span class="btn">OK</span> を押します。</li>
+</ol>
+
+<h3>3-2. サブドメインが「www」の行 → 削除する</h3>
+<ol>
+  <li>その行の右の <span class="btn">削除</span> を押します。</li>
+  <li>消すのが <b>www</b> の行(内容 <code>162.43.112.10</code>)であることを確かめて、<span class="btn">OK</span> を押します。</li>
+</ol>
+
+<h2>手順 4. 新しい設定を 5 つ追加する</h2>
+<p><span class="btn">設定を追加する</span> を押すと入力の欄が出ます。下の <b>①〜⑤ を 1 つずつ</b> 入れて、そのたびに <span class="btn">設定を追加</span> → <span class="btn">OK</span> を押してください。</p>
+<ul>
+  <li>「優先度」の欄は <b>空のまま</b> で大丈夫です。</li>
+  <li>「サブドメイン」の欄に <code>.highflat.jp</code> は <b>付けません</b>。</li>
+</ul>
+<table>
+  <tr><th></th><th>サブドメイン</th><th>種別</th><th>内容</th></tr>
+  <tr><td class="n">①</td><td>(何も入れない)</td><td><b>A</b></td><td><span class="v">185.199.109.153</span></td></tr>
+  <tr><td class="n">②</td><td>(何も入れない)</td><td><b>A</b></td><td><span class="v">185.199.110.153</span></td></tr>
+  <tr><td class="n">③</td><td>(何も入れない)</td><td><b>A</b></td><td><span class="v">185.199.111.153</span></td></tr>
+  <tr><td class="n">④</td><td><span class="v">www</span></td><td><b>CNAME</b></td><td><span class="v">highflat-dev.github.io</span></td></tr>
+  <tr><td class="n">⑤</td><td>__TXT_NAME__</td><td><b>TXT</b></td><td>__TXT_VALUE__</td></tr>
+</table>
+<p style="font-size:9.5pt;color:#555">⑤ は、このドメインが会社のものだと、新しいホームページの置き場所(GitHub)に伝えるための設定です。⑤ は文字が長いので、表の文字をコピーして貼り付けると確実です。ホームページの見た目には関係ありません。</p>
+
+<h3>終わったら、一覧がこうなっているか確かめてください</h3>
+<ul class="check">
+  <li>サブドメインが空欄で、種別 <b>A</b> の行が <b>4 つ</b>(<code>185.199.108.153</code> <code>185.199.109.153</code> <code>185.199.110.153</code> <code>185.199.111.153</code>)</li>
+  <li>サブドメイン <b>www</b>・種別 <b>CNAME</b>・内容 <code>highflat-dev.github.io</code> の行が <b>1 つ</b></li>
+  <li>⑤ で入れた <b>TXT</b> の行が <b>1 つ</b></li>
+  <li>内容が <code>162.43.112.10</code> の行は <b>もう無い</b></li>
+  <li style="color:#c0392b"><b>メールの 3 つの行(MX・v=spf1・_dmarc)が、最初と同じく残っている</b></li>
+</ul>
+
+<h2>作業が終わったら</h2>
+<ul>
+  <li><b>私に「終わった」と一言ください。</b> 表示とメールの確認は私がやります。</li>
+  <li>新しいページに切り替わるまで <b>1 時間ほど</b> かかります。</li>
+  <li>切り替わる途中は、古いページが出たり、ブラウザに注意のメッセージが出たりすることがあります。時間がたてば自然に直ります。</li>
+</ul>
+
+<h2>うまくいかないときの戻し方</h2>
+<p>私から「戻してください」とお願いしたときだけ、次のようにしてください。1 時間ほどで元のページに戻ります。</p>
+<ol>
+  <li>種別 <b>A</b> の行のうち、<code>185.199.109.153</code> <code>185.199.110.153</code> <code>185.199.111.153</code> の <b>3 つを削除</b> します。</li>
+  <li>残った <code>185.199.108.153</code> の行を <span class="btn">編集</span> して、内容を <code>162.43.112.10</code> に戻します。</li>
+  <li><b>www</b> の <b>CNAME</b> の行を <b>削除</b> します。</li>
+  <li><span class="btn">設定を追加する</span> で、サブドメイン <code>www</code>・種別 <b>A</b>・内容 <code>162.43.112.10</code> を <b>追加</b> します。</li>
+</ol>
+<p>⑤ の TXT は残しておいて大丈夫です。<b style="color:#c0392b">戻すときも、メールの 3 つの行には触りません。</b></p>
+
+<h2>(ご参考)今後について</h2>
+<p>今後ホームページの設定を変えるたびに社長の手を借りなくて済むよう、私もムームードメインの設定を触れるようにする方法を、別途ご相談させてください。</p>
+<ul>
+  <li>管理画面の説明: <a href="https://support.muumuu-domain.com/hc/ja/articles/360046453854">ムームードメイン ヘルプ「ムームーDNSカスタム設定」</a></li>
+</ul>
+
+<p class="foot">わからない所があれば、いつでも声をかけてください。</p>
+</body>
+</html>
