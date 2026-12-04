@@ -17,13 +17,10 @@
 
 ## 切り替えの当日(社長の作業と同じ時間に)
 
-次の変更を 1 つのプルリクエストにまとめ、`main` に入れる。**これより前に `main` に入れると、github.io の今のページが壊れる。**
+コード側の準備は 2026-12-04 に入れ済み(`base` を `'./'` にして github.io/corporate/ と www.highflat.jp/ のどちらでも動く形・canonical・OGP・構造化データ・sitemap・robots の URL は `https://www.highflat.jp/`)。当日やるのは 1 つだけ。**社長の DNS の変更より前にやると、github.io のページが旧サイトへ飛ばされる。**
 
-- [ ] `vite.config.ts` の `base` を `'/corporate/'` から `'/'` にする
-- [ ] `public/CNAME` を作り、中身を `www.highflat.jp` の 1 行にする
-- [ ] `index.html` の canonical・`og:url`・`og:image`・`twitter:*`・構造化データの URL を `https://www.highflat.jp/` に変える
-- [ ] `public/sitemap.xml` と `public/robots.txt` の URL を同じく変える
-- [ ] リポジトリの Settings → Pages の Custom domain に `www.highflat.jp` を入れる
+- [ ] 社長の作業が終わって `dig +short www.highflat.jp` が `highflat-dev.github.io` を返したら、リポジトリの Settings → Pages の Custom domain に `www.highflat.jp` を入れて Save(または `gh api -X PUT repos/HIGHFLAT-DEV/corporate/pages -f cname=www.highflat.jp`)
+  - GitHub Actions で公開しているので `public/CNAME` は要らない(使われない)
 
 ## 切り替えのあと
 
