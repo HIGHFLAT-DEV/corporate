@@ -2,7 +2,7 @@
 
 1 ページの会社ホームページです。React + TypeScript + Vite で作り、GitHub Pages で公開しています。
 
-- 公開中: https://highflat-dev.github.io/corporate/
+- 公開中: https://highflat-dev.github.io/corporate/(`highflat.jp` への切り替え後は https://www.highflat.jp/。`base` は相対パスなのでどちらでも動く)
 - 独自ドメイン `highflat.jp` への切り替え: 社内の手順は [docs/highflat-jp-switch-internal.md](docs/highflat-jp-switch-internal.md)、ムームードメインを管理している社長に渡す指示書は [docs/highflat-jp-dns-switch.html](docs/highflat-jp-dns-switch.html)(PDF は `node scripts/dns-doc-pdf.mjs` で作る)
 
 ## 手元で動かす

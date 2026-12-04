@@ -13,7 +13,7 @@ const dirname =
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  base: '/corporate/',
+  base: './', // github.io/corporate/ でも www.highflat.jp/ でも動くように相対パス
   plugins: [react(), tailwindcss()],
   test: {
     projects: [
