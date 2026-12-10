@@ -24,5 +24,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# 管理者向け指示書の PDF(scripts/dns-doc-pdf.mjs で作る)
-docs/*.pdf
+# 社内だけの資料(このリポジトリは public なので入れない)
+private/
